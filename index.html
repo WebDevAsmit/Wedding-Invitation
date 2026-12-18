@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Vivah — Ayushman Saurabh &amp; Ayushmati Pratibha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="wedding-premium.css" />
+</head>
+<body>
+
+  <!-- Background Wedding Song (upload song.mp3 to the same folder) -->
+  <audio id="weddingSong" loop preload="auto">
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music Player Button -->
+  <button id="musicToggle" class="music-toggle-btn" type="button" aria-label="Toggle wedding song">
+    <span class="music-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="musicLabel">Play Song</span>
+  </button>
+
+  <!-- Drifting Illustrated Petals Layer -->
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <!-- Split Velvet-Emerald Curtain & Wax Seal Reveal -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+    <div class="curtain-center">
+      <p class="curtain-invocation">|| श्री गणेशाय नमः ||</p>
+      <button class="wax-seal-btn" id="openSealBtn" type="button" aria-label="Open Invitation">
+        S &amp; P
+      </button>
+      <p class="curtain-hint">Tap the Seal to Open</p>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <header id="home" class="hero-sunflower-wrap">
+    <!-- Sunflower Background Animation (upload sunflower.gif to the same folder) -->
+    <img src="sunflower.gif" alt="Animated Sunflower Background" class="hero-sunflower-bg" />
+    <!-- If using an MP4 instead of GIF, remove the <img> above and uncomment below:
+    <video class="hero-sunflower-bg" autoplay loop muted playsinline>
+      <source src="sunflower.mp4" type="video/mp4" />
+    </video>
+    -->
+
+    <!-- Rotating Sacred Mandala Illustration -->
+    <svg class="mandala-bg" viewBox="0 0 200 200" fill="none" stroke="#f0d788" stroke-width="0.65" aria-hidden="true">
+      <circle cx="100" cy="100" r="94" />
+      <circle cx="100" cy="100" r="78" stroke-dasharray="3 3" />
+      <circle cx="100" cy="100" r="58" />
+      <circle cx="100" cy="100" r="38" />
+      <g>
+        <ellipse cx="100" cy="36" rx="10" ry="26" />
+        <ellipse cx="100" cy="164" rx="10" ry="26" />
+        <ellipse cx="36" cy="100" rx="26" ry="10" />
+        <ellipse cx="164" cy="100" rx="26" ry="10" />
+        <ellipse cx="100" cy="36" rx="10" ry="26" transform="rotate(45 100 100)" />
+        <ellipse cx="100" cy="164" rx="10" ry="26" transform="rotate(45 100 100)" />
+        <ellipse cx="36" cy="100" rx="26" ry="10" transform="rotate(45 100 100)" />
+        <ellipse cx="164" cy="100" rx="26" ry="10" transform="rotate(45 100 100)" />
+      </g>
+    </svg>
+
+    <div class="hero-content-layer">
+      <!-- Corner Floral Filigree Illustrations -->
+      <svg class="filigree-corner filigree-bl" viewBox="0 0 60 60" fill="none" stroke="#f0d788" stroke-width="1.3" aria-hidden="true">
+        <path d="M6 6 H50 M6 6 V50 M6 6 Q26 26 42 18 M6 6 Q26 26 18 42" />
+        <circle cx="24" cy="24" r="3" fill="#d4af37" />
+      </svg>
+      <svg class="filigree-corner filigree-br" viewBox="0 0 60 60" fill="none" stroke="#f0d788" stroke-width="1.3" aria-hidden="true">
+        <path d="M6 6 H50 M6 6 V50 M6 6 Q26 26 42 18 M6 6 Q26 26 18 42" />
+        <circle cx="24" cy="24" r="3" fill="#d4af37" />
+      </svg>
+
+      <!-- Top Shri Ganesh GIF + Sanskrit Ganesh Vandana -->
+      <div class="ganesh-top-banner">
+        <div class="ganesh-gif-frame">
+          <img src="ganesh.gif" alt="Shri Ganesh" class="ganesh-gif" />
+        </div>
+        <div class="ganesh-vandana">
+          <p class="vandana-title">|| श्री गणेशाय नमः ||</p>
+          <p class="vandana-shloka">
+            वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।<br />
+            निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥
+          </p>
+        </div>
+      </div>
+
+      <span class="union-tag">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+        Shubh Vivah — || Dampatya Sutra Bandhan ||
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+        </svg>
+      </span>
+
+      <h1 class="couple-names">
+        Ayushman Saurabh Kumar Sinha
+        <span class="ampersand-wrap">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 20c-4-3-7-6.2-7-9.8A4 4 0 0112 7a4 4 0 017 3.2c0 3.6-3 6.8-7 9.8z" />
+          </svg>
+          &amp;
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 20c-4-3-7-6.2-7-9.8A4 4 0 0112 7a4 4 0 017 3.2c0 3.6-3 6.8-7 9.8z" />
+          </svg>
+        </span>
+        Ayushmati Pratibha Kumari
+      </h1>
+
+      <p class="hero-date-line">
+        <span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#f0d788" stroke-width="1.7" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" />
+          </svg>
+          Tuesday, 26 January 2027
+        </span>
+        <span>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#f0d788" stroke-width="1.7" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          Jayram Garden, Harinavi
+        </span>
+      </p>
+
+      <!-- Live Countdown -->
+      <div class="countdown-grid" aria-label="Countdown to the Wedding">
+        <div class="count-box"><span class="count-num" id="cdDays">00</span><span class="count-lbl">Days</span></div>
+        <div class="count-box"><span class="count-num" id="cdHours">00</span><span class="count-lbl">Hours</span></div>
+        <div class="count-box"><span class="count-num" id="cdMins">00</span><span class="count-lbl">Mins</span></div>
+        <div class="count-box"><span class="count-num" id="cdSecs">00</span><span class="count-lbl">Secs</span></div>
+      </div>
+
+      <div class="btn-row">
+        <a href="#schedule" class="btn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" />
+          </svg>
+          View Schedule
+        </a>
+        <a href="#venue" class="btn btn-outline">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          Venue Map
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===== SACRED INVOCATIONS ===== -->
+    <section id="invocations" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">Sacred Blessings</p>
+        <h2 class="section-title">Divine Invocations</h2>
+        <div class="divider">
+          <!-- Lotus SVG Illustration -->
+          <svg class="ico-lg" viewBox="0 0 48 32" fill="none" stroke="#f0d788" stroke-width="1.5" aria-hidden="true">
+            <path d="M24 26c-4-6-4-14 0-20 4 6 4 14 0 20z" fill="rgba(212,175,55,0.22)" />
+            <path d="M24 26c-8-3-12-9-11-16 6 2 10 8 11 16z" />
+            <path d="M24 26c8-3 12-9 11-16-6 2-10 8-11 16z" />
+            <path d="M24 26c-12 0-18-5-20-11 8 0 15 4 20 11z" />
+            <path d="M24 26c12 0 18-5 20-11-8 0-15 4-20 11z" />
+          </svg>
+        </div>
+      </div>
+      <div class="glass-card invocation-list">
+        <div class="shloka-card">
+          “Mangalam Bhagwan Vishnu, Mangalam Garudadhwajah,<br />
+          Mangalam Pundarikaksha, Mangalay Tano Harih”
+        </div>
+        <div class="shloka-card">
+          “Vakratunda Mahakaya Suryakoti Samaprabha,<br />
+          Nirvighnam Kurume Dev Sarva Karyeshu Sarvada”
+        </div>
+        <div class="shloka-card">
+          “Pratham Nimantran Aapke, Gauri-putra Ganesh;<br />
+          Riddhi Siddhi Padhare, Brahma Vishnu Mahesh”
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BRIDE & GROOM ===== -->
+    <section id="couple" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">Two Souls, One Bond</p>
+        <h2 class="section-title">Bride &amp; Groom</h2>
+        <div class="divider">
+          <!-- Interlocked Rings SVG Illustration -->
+          <svg class="ico-lg" viewBox="0 0 48 32" fill="none" stroke="#f0d788" stroke-width="1.6" aria-hidden="true">
+            <circle cx="19" cy="17" r="9" />
+            <circle cx="29" cy="17" r="9" />
+            <path d="M24 5l2.5 3.5L24 11l-2.5-2.5L24 5z" fill="#f0d788" />
+          </svg>
+        </div>
+      </div>
+      <div class="lineage-grid">
+        <article class="arch-card">
+          <span class="role-badge">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M3 18l2-10 5 4 2-6 2 6 5-4 2 10H3z" />
+            </svg>
+            The Groom
+          </span>
+          <h3>Ayushman Saurabh Kumar Sinha</h3>
+          <p>Grandson of Late Shyam Sundar Prasad Sinha &amp; Late Bhawani Devi</p>
+          <p>Eldest son of Shrimati Punam Sinha &amp; Shri Ram Vilas Prasad Sinha</p>
+          <p><strong>Native Address:</strong> Village Rewar, PO &amp; PS Dhanhaul, District Nawada</p>
+        </article>
+
+        <article class="arch-card">
+          <span class="role-badge">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12 20c-4-4-6-8-6-11a6 6 0 0112 0c0 3-2 7-6 11z" />
+            </svg>
+            The Bride
+          </span>
+          <h3>Ayushmati Pratibha Kumari</h3>
+          <p>Granddaughter of Shri Murlidhar Verma &amp; Late Sushila Devi</p>
+          <p>Younger daughter of Shri Anil Kumar Verma &amp; Indu Devi</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== OCCASION SCHEDULE ===== -->
+    <section id="schedule" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">Auspicious Dates</p>
+        <h2 class="section-title">Wedding Schedule</h2>
+        <div class="divider">
+          <!-- Animated Diya Lamp SVG Illustration -->
+          <svg class="ico-lg" viewBox="0 0 48 36" fill="none" stroke="#f0d788" stroke-width="1.5" aria-hidden="true">
+            <path class="diya-flame" d="M24 4c3 4 4 7 0 11-4-4-3-7 0-11z" fill="#f7cf63" />
+            <path d="M10 20h28c-1.5 7-7.5 11-14 11s-12.5-4-14-11z" fill="rgba(212,175,55,0.22)" />
+            <path d="M14 20c3-2 17-2 20 0" />
+          </svg>
+        </div>
+      </div>
+      <div class="glass-card">
+        <div class="timeline" id="eventsTimeline"></div>
+        <div class="btn-row">
+          <button class="btn" id="saveAllCalBtn" type="button">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18M12 13v5M9.5 15.5h5" />
+            </svg>
+            Save All 5 Ceremonies to Calendar
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VENUE & IMPORTANT NOTES ===== -->
+    <section id="venue" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">Where We Celebrate</p>
+        <h2 class="section-title">Venue &amp; Notes</h2>
+        <div class="divider">
+          <!-- Royal Mandap Arch Illustration -->
+          <svg class="ico-lg" viewBox="0 0 48 36" fill="none" stroke="#f0d788" stroke-width="1.5" aria-hidden="true">
+            <path d="M8 32V16C8 9 16 5 24 3c8 2 16 6 16 13v16" />
+            <path d="M14 32V18c0-5 5-8 10-10 5 2 10 5 10 10v14" />
+            <path d="M4 32h40" />
+          </svg>
+        </div>
+      </div>
+      <div class="glass-card venue-card">
+        <h3 class="venue-name">
+          Jayram Garden, Harinavi
+        </h3>
+        <p class="venue-intro">
+          We warmly await your gracious presence to bless the couple on this joyous occasion.
+        </p>
+
+        <div class="btn-row">
+          <a
+            href="https://maps.app.goo.gl/NRGd4ab8C2joUFsj9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" />
+            </svg>
+            Open in Google Maps
+          </a>
+        </div>
+
+        <div class="note-box venue-notes">
+          <div class="note-row">
+            <svg class="ico" style="margin-top:3px; color:#f6c2c2;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            </svg>
+            <p><strong>Baraat Departure:</strong> Departs at <strong>5:00 PM (Sandhya 5:00 baje)</strong> by private vehicles from our residence at <strong>Subhashgram</strong> toward Jayram Garden, Harinavi.</p>
+          </div>
+          <div class="note-row">
+            <svg class="ico" style="margin-top:3px; color:#f6c2c2;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3l8 16H4L12 3z" /><path d="M12 9v4M12 16h.01" />
+            </svg>
+            <p><strong>Special Note:</strong> Kindly do not bring Saaj (<em>“Kripya Saaj lekar na aaye”</em>).</p>
+          </div>
+        </div>
+
+        <div class="shloka-card" style="margin-top:1.25rem;">
+          Your gracious presence will bloom our hearts with joy; though it may cause you some effort, it will greatly elevate our honor.<br />
+          <small style="color:var(--gold-light);">“Aapke shubh aagman se hriday kamal khil jayega; kasht to hoga aapko par gaurav mera badh jayega.”</small>
+        </div>
+
+        <div class="ramya-note">
+          <p>“Mere Mama ki shaadi mein jalul se jalul aaiyega — Ramya”</p>
+          <small>(Please make sure to come without fail to my Mama's wedding — Ramya)</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAMILY DIRECTORY ===== -->
+    <section id="family" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">With Love &amp; Respect</p>
+        <h2 class="section-title">Family Directory</h2>
+        <div class="divider">
+          <!-- Kalash SVG Illustration -->
+          <svg class="ico-lg" viewBox="0 0 40 40" fill="none" stroke="#f0d788" stroke-width="1.5" aria-hidden="true">
+            <circle cx="20" cy="11" r="4" />
+            <path d="M15 15c-2-3-5-4-7-3 2 3 4 4 7 5" />
+            <path d="M25 15c2-3 5-4 7-3-2 3-4 4-7 5" />
+            <path d="M12 19h16c2 4 2 10-3 15H15c-5-5-5-11-3-15z" fill="rgba(212,175,55,0.2)" />
+          </svg>
+        </div>
+      </div>
+      <div class="glass-card family-directory-card">
+        <div class="family-grid">
+          <div class="family-card">
+            <h4>Sender (Preshak)</h4>
+            <p>Shri Ram Vilas Prasad Sinha<br />Subhashgram, Kolkata - 700147</p>
+          </div>
+          <div class="family-card">
+            <h4>In Aspirations (Aakankshi)</h4>
+            <p>Shrimati Poonam Sinha &amp; Ramvilas Prasad Sinha</p>
+          </div>
+          <div class="family-card">
+            <h4>Welcoming (Swagatakshi)</h4>
+            <p>Ramvriksh Prasad &amp; Reeta Sinha</p>
+          </div>
+          <div class="family-card">
+            <h4>Well-Wishers (Darshanabhilashi)</h4>
+            <p>Kamal Kumar Sinha, Gaurav Kumar Sinha, Devansh Sinha &amp; Entire Sinha Family</p>
+          </div>
+        </div>
+
+        <h4 class="contact-heading">
+          Contact Numbers
+        </h4>
+        <div class="contact-list" id="contactList"></div>
+      </div>
+    </section>
+
+    <!-- ===== BLESSINGS WALL ===== -->
+    <section id="blessings" class="reveal">
+      <div class="section-head">
+        <p class="section-eyebrow">Share Your Wishes</p>
+        <h2 class="section-title">Blessings Wall</h2>
+        <div class="divider">
+          <svg class="ico-lg" viewBox="0 0 48 32" fill="none" stroke="#f0d788" stroke-width="1.5" aria-hidden="true">
+            <path d="M24 26c-6-4-10-8-10-13a5.5 5.5 0 0110-3 5.5 5.5 0 0110 3c0 5-4 9-10 13z" fill="rgba(212,175,55,0.22)" />
+          </svg>
+        </div>
+      </div>
+      <div class="glass-card">
+        <form class="bless-form" id="blessingForm">
+          <input type="text" id="guestName" placeholder="Your Name" required />
+          <textarea id="guestMessage" placeholder="Write your blessings &amp; wishes for Saurabh &amp; Pratibha..." required></textarea>
+          <button class="btn" type="submit">Send Blessing</button>
+        </form>
+        <div class="blessings-list" id="blessingsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>|| श्री गणेशाय नमः || &nbsp;•&nbsp; With Warm Regards, The Sinha Family</p>
+  </footer>
+
+  <!-- Floating Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Primary Navigation">
+    <a href="#home" class="active">Home</a>
+    <a href="#couple">Couple</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#venue">Venue</a>
+    <a href="#family">Family</a>
+    <a href="#blessings">Wishes</a>
+  </nav>
+
+  <script>
+    // ===== 1. Curtain Seal Reveal + Auto-Start Wedding Song =====
+    const curtain = document.getElementById('curtainOverlay');
+    const openSealBtn = document.getElementById('openSealBtn');
+    const song = document.getElementById('weddingSong');
+    const musicBtn = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+
+    function updateMusicUI(isPlaying) {
+      musicBtn.classList.toggle('playing', isPlaying);
+      musicLabel.textContent = isPlaying ? 'Pause Song' : 'Play Song';
+    }
+
+    function playWeddingSong() {
+      if (!song) return;
+      song.play()
+        .then(() => updateMusicUI(true))
+        .catch(() => updateMusicUI(false));
+    }
+
+    openSealBtn.addEventListener('click', () => {
+      curtain.classList.add('opened');
+      playWeddingSong();
+    });
+
+    musicBtn.addEventListener('click', () => {
+      if (song.paused) playWeddingSong();
+      else {
+        song.pause();
+        updateMusicUI(false);
+      }
+    });
+
+    // ===== 2. Drifting Illustrated SVG Petals =====
+    const petalsLayer = document.getElementById('petalsLayer');
+    const petalColors = ['#f0d788', '#d4af37', '#e5a3a3', '#fcf4dc'];
+    for (let i = 0; i < 16; i++) {
+      const wrap = document.createElement('span');
+      wrap.className = 'svg-petal';
+      const size = 12 + Math.random() * 11;
+      const col = petalColors[i % petalColors.length];
+      wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${col}"><path d="M12 2C16 7 20 12 12 22C4 12 8 7 12 2Z" opacity="0.82"/></svg>`;
+      wrap.style.left = Math.random() * 100 + 'vw';
+      wrap.style.animationDuration = 11 + Math.random() * 12 + 's';
+      wrap.style.animationDelay = Math.random() * 9 + 's';
+      petalsLayer.appendChild(wrap);
+    }
+
+    // ===== 3. Live Countdown (26 Jan 2027, 7:00 PM IST) =====
+    const weddingDate = new Date('2027-01-26T19:00:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, weddingDate - Date.now());
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ===== 4. Events Schedule & .ics Calendar Downloads (with SVG Icons) =====
+    const eventIcons = {
+      tilak: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>`,
+      sangeet: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      haldi: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>`,
+      vivah: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9.5" cy="13" r="5"/><circle cx="14.5" cy="13" r="5"/></svg>`,
+      feast: `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M6 12a6 6 0 0112 0M12 4v2M4 16h16"/></svg>`
+    };
+
+    const events = [
+      { title: '1. Shubh Tilakotsav', displayDate: 'Saturday, 23-01-2027 (Din Shanivar)', start: '20270123T110000', end: '20270123T150000', icon: eventIcons.tilak },
+      { title: '2. Mehendi & Sangeet', displayDate: 'Sunday, 24-01-2027 (Din Ravivar)', start: '20270124T170000', end: '20270124T220000', icon: eventIcons.sangeet },
+      { title: '3. Mandapachhadan, Haldi Kalash & Devpujan', displayDate: 'Monday, 25-01-2027 (Din Somvar)', start: '20270125T090000', end: '20270125T160000', icon: eventIcons.haldi },
+      { title: '4. Ghutdhari, Baraat Prasthan & Shubh Vivah', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — Wedding at Night', start: '20270126T170000', end: '20270127T010000', icon: eventIcons.vivah },
+      { title: '5. Preetibhoj (Reception Feast)', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — From 7:00 PM (Ratri 7 baje se) onwards', start: '20270126T190000', end: '20270126T235900', icon: eventIcons.feast }
+    ];
+
+    function buildICS(evList) {
+      const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Saurabh & Pratibha Wedding//EN', 'CALSCALE:GREGORIAN'];
+      evList.forEach((ev, idx) => {
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:sp-wedding-2027-${idx}@invite`,
+          `DTSTART;TZID=Asia/Kolkata:${ev.start}`,
+          `DTEND;TZID=Asia/Kolkata:${ev.end}`,
+          `SUMMARY:${ev.title} — Saurabh & Pratibha`,
+          'LOCATION:Jayram Garden, Harinavi',
+          'DESCRIPTION:With warm regards, Sinha Family. Venue: https://maps.app.goo.gl/NRGd4ab8C2joUFsj9',
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+      return lines.join('\r\n');
+    }
+
+    function downloadICS(filename, evList) {
+      const blob = new Blob([buildICS(evList)], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    const timelineEl = document.getElementById('eventsTimeline');
+    events.forEach((ev) => {
+      const card = document.createElement('div');
+      card.className = 'event-item';
+      card.innerHTML = `
+        <span class="event-node" aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="3.2"/></svg>
+        </span>
+        <div class="event-title">${ev.icon}<span>${ev.title}</span></div>
+        <div class="event-meta">
+          <span>${ev.displayDate}</span>
+          <span>Jayram Garden, Harinavi</span>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button">+ Add to Calendar</button>
+      `;
+      card.querySelector('button').addEventListener('click', () => {
+        downloadICS(`wedding-event-${ev.start}.ics`, [ev]);
+      });
+      timelineEl.appendChild(card);
+    });
+
+    document.getElementById('saveAllCalBtn').addEventListener('click', () => {
+      downloadICS('saurabh-pratibha-wedding-schedule.ics', events);
+    });
+
+    // ===== 5. Contact Numbers (Click-to-Call & Copy with SVG Icons) =====
+    const phones = ['8910873059', '8910452988', '8617249610', '9883290436'];
+    const contactList = document.getElementById('contactList');
+    const copySvg = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`;
+    const checkSvg = `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#9be3b4" stroke-width="2.2"><path d="M5 13l4 4L19 7"/></svg>`;
+    const phoneSvg = `<svg class="ico" style="color:#f0d788" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 01-2.2 2A19.8 19.8 0 013.1 5.2 2 2 0 015.1 3h3a2 2 0 012 1.7c.1 1 .4 2 .7 2.9a2 2 0 01-.5 2.1L9 11a16 16 0 004 4l1.3-1.3a2 2 0 012.1-.5c.9.3 1.9.6 2.9.7a2 2 0 011.7 2z"/></svg>`;
+
+    phones.forEach((num) => {
+      const chip = document.createElement('div');
+      chip.className = 'contact-chip';
+      chip.innerHTML = `
+        <a href="tel:+91${num}">${phoneSvg}<span>${num}</span></a>
+        <button class="copy-btn" type="button" title="Copy number" aria-label="Copy ${num}">${copySvg}</button>
+      `;
+      chip.querySelector('.copy-btn').addEventListener('click', (e) => {
+        navigator.clipboard?.writeText(num);
+        const btn = e.currentTarget;
+        btn.innerHTML = checkSvg;
+        setTimeout(() => (btn.innerHTML = copySvg), 1400);
+      });
+      contactList.appendChild(chip);
+    });
+
+    // ===== 6. Blessings Wall (localStorage) =====
+    const STORAGE_KEY = 'sp_wedding_blessings_v1';
+    const form = document.getElementById('blessingForm');
+    const listEl = document.getElementById('blessingsList');
+
+    function getBlessings() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+          { name: 'Entire Sinha Family', message: 'Wishing Ayushman Saurabh & Ayushmati Pratibha a lifetime of love, harmony, and blessings.' }
+        ];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderBlessings() {
+      const items = getBlessings();
+      listEl.innerHTML = '';
+      items.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'blessing-card';
+        const nameEl = document.createElement('strong');
+        nameEl.textContent = item.name;
+        const msgEl = document.createElement('p');
+        msgEl.textContent = item.message;
+        div.append(nameEl, msgEl);
+        listEl.appendChild(div);
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const message = document.getElementById('guestMessage').value.trim();
+      if (!name || !message) return;
+      const items = getBlessings();
+      items.unshift({ name, message });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      form.reset();
+      renderBlessings();
+    });
+
+    renderBlessings();
+
+    // ===== 7. Scroll Reveal & Active Bottom Nav =====
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+    const navLinks = document.querySelectorAll('.bottom-nav a');
+    const sections = [...navLinks].map((a) => document.querySelector(a.getAttribute('href')));
+    window.addEventListener('scroll', () => {
+      const pos = window.scrollY + 180;
+      let activeIdx = 0;
+      sections.forEach((sec, i) => {
+        if (sec && sec.offsetTop <= pos) activeIdx = i;
+      });
+      navLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+    }, { passive: true });
+  </script>
+</body>
+</html>
