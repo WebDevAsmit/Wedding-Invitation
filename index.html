@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +12,6 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="wedding-premium.css" />
-  <link rel="stylesheet" href="wedding-navigation.css" />
 </head>
 <body>
 
@@ -443,7 +443,7 @@
       wrap.className = 'svg-petal';
       const size = 12 + Math.random() * 11;
       const col = petalColors[i % petalColors.length];
-      wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="${col}"><path d="M12 2C16 7 20 12 12 22C4 12 8 7 12 2Z" opacity="0.82"/></svg>`;
+      wrap.innerHTML = `<svg width="size"height="{size}" viewBox="0 0 24 24" fill="${col}"><path d="M12 2C16 7 20 12 12 22C4 12 8 7 12 2Z" opacity="0.82"/></svg>`;
       wrap.style.left = Math.random() * 100 + 'vw';
       wrap.style.animationDuration = 11 + Math.random() * 12 + 's';
       wrap.style.animationDelay = Math.random() * 9 + 's';
@@ -472,11 +472,11 @@
     };
 
     const events = [
-      { title: '1. Shubh Tilakotsav', displayDate: 'Saturday, 23-01-2027 (Din Shanivar)', location: 'From Own Home', start: '20270123T110000', end: '20270123T150000', icon: eventIcons.tilak },
-      { title: '2. Mehendi & Sangeet', displayDate: 'Sunday, 24-01-2027 (Din Ravivar)', location: 'Jan Debibaran Subhasgram', start: '20270124T170000', end: '20270124T220000', icon: eventIcons.sangeet },
-      { title: '3. Mandapachhadan, Haldi Kalash & Devpujan', displayDate: 'Monday, 25-01-2027 (Din Somvar)', location: 'From Own Home', start: '20270125T090000', end: '20270125T160000', icon: eventIcons.haldi },
-      { title: '4. Ghutdhari, Baraat Prasthan & Shubh Vivah', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — Wedding at Night', location: 'Jayram Garden, Harinavi', start: '20270126T170000', end: '20270127T010000', icon: eventIcons.vivah },
-      { title: '5. Preetibhoj (Reception Feast)', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — From 7:00 PM (Ratri 7 baje se) onwards', location: 'Jayram Garden, Harinavi', start: '20270126T190000', end: '20270126T235900', icon: eventIcons.feast }
+      { title: '1. Shubh Tilakotsav', displayDate: 'Saturday, 23-01-2027 (Din Shanivar)', start: '20270123T110000', end: '20270123T150000', icon: eventIcons.tilak },
+      { title: '2. Mehendi & Sangeet', displayDate: 'Sunday, 24-01-2027 (Din Ravivar)', start: '20270124T170000', end: '20270124T220000', icon: eventIcons.sangeet },
+      { title: '3. Mandapachhadan, Haldi Kalash & Devpujan', displayDate: 'Monday, 25-01-2027 (Din Somvar)', start: '20270125T090000', end: '20270125T160000', icon: eventIcons.haldi },
+      { title: '4. Ghutdhari, Baraat Prasthan & Shubh Vivah', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — Wedding at Night', start: '20270126T170000', end: '20270127T010000', icon: eventIcons.vivah },
+      { title: '5. Preetibhoj (Reception Feast)', displayDate: 'Tuesday, 26-01-2027 (Din Mangalwar) — From 7:00 PM (Ratri 7 baje se) onwards', start: '20270126T190000', end: '20270126T235900', icon: eventIcons.feast }
     ];
 
     function buildICS(evList) {
@@ -488,7 +488,7 @@
           `DTSTART;TZID=Asia/Kolkata:${ev.start}`,
           `DTEND;TZID=Asia/Kolkata:${ev.end}`,
           `SUMMARY:${ev.title} — Saurabh & Pratibha`,
-          `LOCATION:${ev.location || 'Jayram Garden, Harinavi'}`,
+          'LOCATION:Jayram Garden, Harinavi',
           'DESCRIPTION:With warm regards, Sinha Family. Venue: https://maps.app.goo.gl/NRGd4ab8C2joUFsj9',
           'END:VEVENT'
         );
@@ -517,10 +517,10 @@
         <span class="event-node" aria-hidden="true">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"><circle cx="5" cy="5" r="3.2"/></svg>
         </span>
-        <div class="event-title">${ev.icon}<span>${ev.title}</span></div>
+        <div class="event-title">ev.icon<span>{ev.title}</span></div>
         <div class="event-meta">
           <span>${ev.displayDate}</span>
-          <span>${ev.location || 'Jayram Garden, Harinavi'}</span>
+          <span>Jayram Garden, Harinavi</span>
         </div>
         <button class="btn btn-outline btn-sm" type="button">+ Add to Calendar</button>
       `;
@@ -545,8 +545,8 @@
       const chip = document.createElement('div');
       chip.className = 'contact-chip';
       chip.innerHTML = `
-        <a href="tel:+91${num}">${phoneSvg}<span>${num}</span></a>
-        <button class="copy-btn" type="button" title="Copy number" aria-label="Copy ${num}">${copySvg}</button>
+        <a href="tel:+91num">{phoneSvg}<span>${num}</span></a>
+        <button class="copy-btn" type="button" title="Copy number" aria-label="Copy num">{copySvg}</button>
       `;
       chip.querySelector('.copy-btn').addEventListener('click', (e) => {
         navigator.clipboard?.writeText(num);
